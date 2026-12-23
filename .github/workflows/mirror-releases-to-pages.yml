@@ -1,4 +1,4 @@
-# Assets will be available at e.g. https://0r74q.upcloudobjects.com/releases-bucket/0.0.29/Controla-Agent_0.0.29_x64_windows_microsoft-store.msi
+# Assets will be available at e.g. https://va9ti.upcloudobjects.com/releases-bucket/0.0.29/Controla-Agent_0.0.29_x64_windows_microsoft-store.msi
 name: Mirror release assets to UpCloud Object Storage
 
 on:
@@ -46,12 +46,12 @@ jobs:
 
       - name: Upload to UpCloud
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.UPCLOUD_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.UPCLOUD_SECRET_ACCESS_KEY }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.UPCLOUD_WORKSPACE_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.UPCLOUD_WORKSPACE_SECRET_ACCESS_KEY }}
           AWS_EC2_METADATA_DISABLED: "true"
           AWS_REQUEST_CHECKSUM_CALCULATION: "when_required"
           AWS_RESPONSE_CHECKSUM_VALIDATION: "when_required"
-          ENDPOINT: https://0r74q.upcloudobjects.com
+          ENDPOINT: https://va9ti.upcloudobjects.com
           BUCKET: releases-bucket
         run: |
           aws s3 cp dist/ "s3://$BUCKET/$TAG_NAME/" \
